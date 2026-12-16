@@ -5,7 +5,7 @@ from fastapi import APIRouter, Query, Depends
 from app.dependencies.auth import get_current_admin
 from app.models.user import User
 from app.schemas.course import CourseCreateRequest, CourseUpdateRequest
-from app.services import course_sevrice
+from app.services import course_service
 
 router = APIRouter(prefix="/courses", tags=["课程相关的API接口"])
 
@@ -18,7 +18,7 @@ def list_courses(
     _: User = Depends(get_current_admin),
     db: Session = Depends(get_db),
 ):
-    data = course_sevrice.list_courses(db, keywords)
+    data = course_service.list_courses(db, keywords)
     return Response.success(data=data)
 
 
@@ -28,7 +28,7 @@ def create_course(
     _: User = Depends(get_current_admin),
     db: Session = Depends(get_db),
 ):
-    course = course_sevrice.create_course(db, data)
+    course = course_service.create_course(db, data)
     return Response.success(data=course)
 
 
@@ -39,7 +39,7 @@ def update_course(
     _: User = Depends(get_current_admin),
     db: Session = Depends(get_db),
 ):
-    course = course_sevrice.update_course(db, course_id, data)
+    course = course_service.update_course(db, course_id, data)
     return Response.success(data=course)
 
 
@@ -49,5 +49,5 @@ def delete_course(
     _: User = Depends(get_current_admin),
     db: Session = Depends(get_db),
 ):
-    course_sevrice.delete_course(db, course_id)
+    course_service.delete_course(db, course_id)
     return Response.success()
